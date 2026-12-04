@@ -809,7 +809,7 @@
         </div>
       </div>
 
-      <!-- 1. DZ 운영 여부 (빨간 날에만 표시) -->
+      <!-- 1. DZ 운영 여부 (토·일·공휴일에만 표시) -->
       <div class="section" id="dzSection">
         <div class="section-head">
           <div class="section-title">🪂 DZ 운영 여부</div>
@@ -954,10 +954,13 @@
     return `${m}/${d}`;
   }
 
-  // 빨간 날 = 일요일 또는 공휴일·대체공휴일 (달력에서 빨갛게 표시되는 날과 같은 기준)
-  // 토요일은 달력에서 파란색이므로 빨간 날이 아니다.
-  function isRedDay(dateKey) {
-    return parseDateKey(dateKey).getDay() === 0 || Boolean(HOLIDAYS_2027[dateKey]);
+  // DZ 운영 여부를 표시하는 날:
+  //  - 토요일, 일요일
+  //  - 평일(월~금) 중 공휴일·대체공휴일에 해당하는 날
+  // 달력의 날짜 색(토=파랑, 일·공휴일=빨강)은 그대로 두고 DZ 표시만 이 기준을 따른다.
+  function isDzDay(dateKey) {
+    const wd = parseDateKey(dateKey).getDay();
+    return wd === 6 || wd === 0 || Boolean(HOLIDAYS_2027[dateKey]);
   }
 
   function uid() {
@@ -1291,8 +1294,8 @@
     for (let d = 1; d <= daysInMonth; d++) {
       const dk = makeDateKey(YEAR, currentMonth, d);
       const data = loadDay(dk);
-      // DZ 운영 집계는 빨간 날(일요일·공휴일)만 센다
-      if (isRedDay(dk) && data.dz === "on") dzOn++;
+      // DZ 운영 집계는 토·일·공휴일에만 센다
+      if (isDzDay(dk) && data.dz === "on") dzOn++;
       if (data.workouts.length > 0) workoutDays++;
       openTodos += data.todos.length;
       doneTodos += data.doneTodos.length;
@@ -1301,7 +1304,7 @@
 
     const bar = document.getElementById("summaryBar");
     bar.innerHTML = `
-      <div class="summary-pill">🪂 DZ 운영(휴일) <strong>${dzOn}일</strong></div>
+      <div class="summary-pill">🪂 DZ 운영(토·일·공휴일) <strong>${dzOn}일</strong></div>
       <div class="summary-pill">🏃 운동 <strong>${workoutDays}일</strong></div>
       <div class="summary-pill">📅 미팅 <strong>${meetCount}건</strong></div>
       <div class="summary-pill">📝 남은 일 <strong>${openTodos}건</strong></div>
@@ -1328,7 +1331,7 @@
       const wd = dt.getDay();
       const data = loadDay(dk);
       const isHoliday = Boolean(HOLIDAYS_2027[dk]);
-      const redDay = isRedDay(dk);
+      const dzDay = isDzDay(dk);
 
       const cell = document.createElement("button");
       cell.type = "button";
@@ -1346,8 +1349,8 @@
       num.textContent = String(d);
       top.appendChild(num);
 
-      // DZ 배지는 빨간 날에만
-      if (redDay && (data.dz === "on" || data.dz === "off")) {
+      // DZ 배지는 토·일·공휴일에만
+      if (dzDay && (data.dz === "on" || data.dz === "off")) {
         const dz = document.createElement("span");
         dz.className = "dz-dot " + data.dz;
         dz.textContent = data.dz === "on" ? "DZ" : "OFF";
@@ -1423,10 +1426,10 @@
     // 시간단위 미팅 타임라인
     renderHourly(data);
 
-    // DZ 운영 여부 — 빨간 날(일요일·공휴일)에만 보여주고, 평일에는 숨긴다.
-    const redDay = isRedDay(selectedDate);
+    // DZ 운영 여부 — 토·일·공휴일에만 보여주고, 그 밖의 평일에는 숨긴다.
+    const dzDay = isDzDay(selectedDate);
     const dzSection = document.getElementById("dzSection");
-    if (dzSection) dzSection.style.display = redDay ? "" : "none";
+    if (dzSection) dzSection.style.display = dzDay ? "" : "none";
 
     // DZ buttons
     document.querySelectorAll(".dz-btn").forEach((btn) => {
