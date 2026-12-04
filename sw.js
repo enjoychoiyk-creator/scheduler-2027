@@ -1,6 +1,6 @@
 /* 2027 스케줄러 — Service Worker
    네트워크 우선 + 캐시 폴백. 새 버전이 배포되면 다음 실행 때 바로 반영됩니다. */
-const CACHE_NAME = "sched-2027-v1";
+const CACHE_NAME = "sched-2027-v2";
 const PRECACHE = [
   "./",
   "./index.html",

@@ -599,6 +599,160 @@
     border-radius: 8px;
     margin-bottom: 8px;
   }
+
+  /* Hourly meetings / timeline */
+  .hourly-section {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 10px 10px 8px;
+  }
+
+  .hourly-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hourly-hint {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin: -2px 0 6px;
+  }
+
+  .hourly-list {
+    display: flex;
+    flex-direction: column;
+    max-height: 360px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .hour-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 2px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .hour-row:last-child {
+    border-bottom: none;
+  }
+
+  .hour-label {
+    flex: 0 0 46px;
+    border: none;
+    background: none;
+    color: var(--text-sub);
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+    padding: 7px 0 6px;
+    cursor: pointer;
+  }
+  .hour-row.has-items .hour-label {
+    color: var(--accent-text);
+  }
+
+  .hour-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 0;
+  }
+
+  .meet-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    word-break: break-word;
+  }
+  .meet-chip .chip-x {
+    color: var(--red);
+    font-weight: 700;
+    opacity: 0.8;
+    flex-shrink: 0;
+  }
+
+  .hour-add {
+    border: 1px dashed var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .hour-add:hover {
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+
+  .hour-editor {
+    display: flex;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .hour-input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--accent);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .hour-save,
+  .hour-cancel {
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    padding: 0 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .hour-save {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+  }
+  .hour-cancel {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    font-weight: 600;
+  }
+
+  .badge-meet {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    font-weight: 700;
+    padding: 1px 4px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
 </style>
 </head>
 <body>
@@ -707,6 +861,19 @@
         </div>
         <div class="item-list" id="doneList"></div>
       </div>
+
+      <!-- 6. 시간단위 미팅 (미팅 시간 잡기) -->
+      <div class="section hourly-section">
+        <div class="section-head">
+          <div class="section-title">📅 시간단위 미팅</div>
+          <div class="hourly-tools">
+            <span class="count-pill" id="hourlyCount">0</span>
+            <button class="mini-btn" id="dawnToggle" type="button">새벽 00~05</button>
+          </div>
+        </div>
+        <div class="hourly-hint">시간 칸을 누르면 바로 입력할 수 있어요.</div>
+        <div class="hourly-list" id="hourlyList"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -725,9 +892,13 @@
     "2027-02-08": "설날 연휴",
     "2027-02-09": "대체공휴일",
     "2027-03-01": "삼일절",
+    "2027-05-01": "노동절",
+    "2027-05-03": "대체공휴일(노동절)",
     "2027-05-05": "어린이날",
     "2027-05-13": "부처님오신날",
     "2027-06-06": "현충일",
+    "2027-07-17": "제헌절",
+    "2027-07-19": "대체공휴일(제헌절)",
     "2027-08-15": "광복절",
     "2027-08-16": "대체공휴일",
     "2027-09-14": "추석 연휴",
@@ -737,7 +908,8 @@
     "2027-10-04": "대체공휴일",
     "2027-10-09": "한글날",
     "2027-10-11": "대체공휴일",
-    "2027-12-25": "크리스마스"
+    "2027-12-25": "크리스마스",
+    "2027-12-27": "대체공휴일(성탄절)"
   };
 
   let currentMonth = 0; // 0 = 1월
@@ -778,7 +950,8 @@
       bigEvents: [],    // [{ id, text }]
       workouts: [],     // [{ id, text }]
       todos: [],        // [{ id, text, originDate }]
-      doneTodos: []     // [{ id, text, originDate }]
+      doneTodos: [],    // [{ id, text, originDate }]
+      hourly: {}        // { "14": [{ id, text }] }  ← 시간단위 미팅
     };
   }
 
@@ -792,7 +965,11 @@
         bigEvents: Array.isArray(parsed.bigEvents) ? parsed.bigEvents : [],
         workouts: Array.isArray(parsed.workouts) ? parsed.workouts : [],
         todos: Array.isArray(parsed.todos) ? parsed.todos : [],
-        doneTodos: Array.isArray(parsed.doneTodos) ? parsed.doneTodos : []
+        doneTodos: Array.isArray(parsed.doneTodos) ? parsed.doneTodos : [],
+        hourly:
+          parsed.hourly && typeof parsed.hourly === "object" && !Array.isArray(parsed.hourly)
+            ? parsed.hourly
+            : {}
       };
     } catch (e) {
       return emptyDay();
@@ -805,7 +982,8 @@
       data.bigEvents.length === 0 &&
       data.workouts.length === 0 &&
       data.todos.length === 0 &&
-      data.doneTodos.length === 0;
+      data.doneTodos.length === 0 &&
+      hourlyTotal(data) === 0;
 
     if (isEmpty) {
       localStorage.removeItem(KEY_PREFIX + dateKey);
@@ -860,6 +1038,211 @@
     return 0;
   }
 
+  // ────────────────────────────────────────────────────────────
+  //  시간단위 미팅 (타임라인)
+  // ────────────────────────────────────────────────────────────
+  const DAWN_HOURS = [0, 1, 2, 3, 4, 5];
+  const MAIN_HOURS = Array.from({ length: 18 }, (_, i) => i + 6); // 06:00 ~ 23:00
+
+  let showDawnHours = false;
+  let hourlyEdit = null; // { hour: "14", id: null | itemId }
+
+  function hourText(h) {
+    return `${pad(h)}:00`;
+  }
+
+  function hourlyItemsOf(data, hour) {
+    const arr = data.hourly ? data.hourly[pad(hour)] : null;
+    return Array.isArray(arr) ? arr : [];
+  }
+
+  function hourlyTotal(data) {
+    if (!data || !data.hourly) return 0;
+    let n = 0;
+    Object.keys(data.hourly).forEach((k) => {
+      const arr = data.hourly[k];
+      if (Array.isArray(arr)) n += arr.length;
+    });
+    return n;
+  }
+
+  function firstHourly(data) {
+    if (!data || !data.hourly) return null;
+    const keys = Object.keys(data.hourly)
+      .filter((k) => Array.isArray(data.hourly[k]) && data.hourly[k].length > 0)
+      .sort();
+    if (keys.length === 0) return null;
+    return { hour: Number(keys[0]), text: data.hourly[keys[0]][0].text };
+  }
+
+  function startHourlyEdit(hourKey, itemId) {
+    hourlyEdit = { hour: hourKey, id: itemId || null };
+    renderHourly(loadDay(selectedDate));
+  }
+
+  function commitHourlyEdit(hourKey, raw) {
+    const text = (raw || "").trim();
+    const cur = loadDay(selectedDate);
+    const arr = Array.isArray(cur.hourly[hourKey]) ? cur.hourly[hourKey].slice() : [];
+    const editId = hourlyEdit ? hourlyEdit.id : null;
+
+    if (!text) {
+      if (!editId) {
+        hourlyEdit = null;
+        refreshAll();
+        return;
+      }
+      cur.hourly[hourKey] = arr.filter((x) => x.id !== editId);
+    } else if (editId) {
+      cur.hourly[hourKey] = arr.map((x) => (x.id === editId ? { id: x.id, text } : x));
+    } else {
+      arr.push({ id: uid(), text });
+      cur.hourly[hourKey] = arr;
+    }
+
+    if (cur.hourly[hourKey] && cur.hourly[hourKey].length === 0) delete cur.hourly[hourKey];
+
+    hourlyEdit = null;
+    saveDay(selectedDate, cur);
+    refreshAll();
+  }
+
+  function removeHourly(hourKey, itemId) {
+    const cur = loadDay(selectedDate);
+    const arr = Array.isArray(cur.hourly[hourKey]) ? cur.hourly[hourKey] : [];
+    cur.hourly[hourKey] = arr.filter((x) => x.id !== itemId);
+    if (cur.hourly[hourKey].length === 0) delete cur.hourly[hourKey];
+    if (hourlyEdit && hourlyEdit.hour === hourKey && hourlyEdit.id === itemId) hourlyEdit = null;
+    saveDay(selectedDate, cur);
+    refreshAll();
+  }
+
+  function buildHourEditor(hourKey, items) {
+    const editing = hourlyEdit.id ? items.find((x) => x.id === hourlyEdit.id) : null;
+
+    const wrap = document.createElement("div");
+    wrap.className = "hour-editor";
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "hour-input";
+    input.placeholder = `${hourText(Number(hourKey))} 미팅/일정 내용`;
+    input.value = editing ? editing.text : "";
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        commitHourlyEdit(hourKey, input.value);
+      } else if (e.key === "Escape") {
+        hourlyEdit = null;
+        refreshAll();
+      }
+    });
+
+    const save = document.createElement("button");
+    save.type = "button";
+    save.className = "hour-save";
+    save.textContent = "저장";
+    save.addEventListener("click", () => commitHourlyEdit(hourKey, input.value));
+
+    const cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.className = "hour-cancel";
+    cancel.textContent = "취소";
+    cancel.addEventListener("click", () => {
+      hourlyEdit = null;
+      refreshAll();
+    });
+
+    wrap.appendChild(input);
+    wrap.appendChild(save);
+    wrap.appendChild(cancel);
+    return wrap;
+  }
+
+  function renderHourly(data) {
+    const list = document.getElementById("hourlyList");
+    if (!list) return;
+
+    const prevScroll = list.scrollTop;
+
+    document.getElementById("hourlyCount").textContent = String(hourlyTotal(data));
+    const dawnBtn = document.getElementById("dawnToggle");
+    dawnBtn.textContent = showDawnHours ? "새벽 숨기기" : "새벽 00~05";
+    dawnBtn.className = "mini-btn" + (showDawnHours ? " complete" : "");
+
+    list.innerHTML = "";
+
+    const hours = showDawnHours ? DAWN_HOURS.concat(MAIN_HOURS) : MAIN_HOURS.slice();
+
+    hours.forEach((h) => {
+      const hourKey = pad(h);
+      const items = hourlyItemsOf(data, h);
+
+      const row = document.createElement("div");
+      row.className = "hour-row" + (items.length > 0 ? " has-items" : "");
+      row.setAttribute("data-hour", hourKey);
+
+      const label = document.createElement("button");
+      label.type = "button";
+      label.className = "hour-label";
+      label.textContent = hourText(h);
+      label.addEventListener("click", () => startHourlyEdit(hourKey, null));
+      row.appendChild(label);
+
+      const body = document.createElement("div");
+      body.className = "hour-body";
+
+      items.forEach((item) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "meet-chip";
+
+        const txt = document.createElement("span");
+        txt.textContent = item.text;
+        chip.appendChild(txt);
+
+        const x = document.createElement("span");
+        x.className = "chip-x";
+        x.textContent = "×";
+        chip.appendChild(x);
+
+        chip.addEventListener("click", (ev) => {
+          if (ev.target === x) removeHourly(hourKey, item.id);
+          else startHourlyEdit(hourKey, item.id);
+        });
+
+        body.appendChild(chip);
+      });
+
+      if (hourlyEdit && hourlyEdit.hour === hourKey) {
+        body.appendChild(buildHourEditor(hourKey, items));
+      } else {
+        const add = document.createElement("button");
+        add.type = "button";
+        add.className = "hour-add";
+        add.textContent = items.length > 0 ? "+" : "+ 미팅";
+        add.addEventListener("click", () => startHourlyEdit(hourKey, null));
+        body.appendChild(add);
+      }
+
+      row.appendChild(body);
+      list.appendChild(row);
+    });
+
+    list.scrollTop = prevScroll;
+
+    if (hourlyEdit) {
+      const input = list.querySelector(".hour-input");
+      if (input) {
+        input.focus();
+        const len = input.value.length;
+        try {
+          input.setSelectionRange(len, len);
+        } catch (e) {}
+      }
+    }
+  }
+
   function renderMonthStrip() {
     const strip = document.getElementById("monthStrip");
     strip.innerHTML = "";
@@ -883,6 +1266,7 @@
     let workoutDays = 0;
     let openTodos = 0;
     let doneTodos = 0;
+    let meetCount = 0;
 
     for (let d = 1; d <= daysInMonth; d++) {
       const dk = makeDateKey(YEAR, currentMonth, d);
@@ -891,12 +1275,14 @@
       if (data.workouts.length > 0) workoutDays++;
       openTodos += data.todos.length;
       doneTodos += data.doneTodos.length;
+      meetCount += hourlyTotal(data);
     }
 
     const bar = document.getElementById("summaryBar");
     bar.innerHTML = `
       <div class="summary-pill">🪂 DZ 운영 <strong>${dzOn}일</strong></div>
       <div class="summary-pill">🏃 운동 <strong>${workoutDays}일</strong></div>
+      <div class="summary-pill">📅 미팅 <strong>${meetCount}건</strong></div>
       <div class="summary-pill">📝 남은 일 <strong>${openTodos}건</strong></div>
       <div class="summary-pill">✅ 완료 <strong>${doneTodos}건</strong></div>
     `;
@@ -946,6 +1332,8 @@
       }
       cell.appendChild(top);
 
+      const firstMeet = firstHourly(data);
+
       if (data.bigEvents.length > 0) {
         const big = document.createElement("div");
         big.className = "day-big";
@@ -957,6 +1345,12 @@
         hol.style.color = "var(--red)";
         hol.textContent = HOLIDAYS_2027[dk];
         cell.appendChild(hol);
+      } else if (firstMeet) {
+        const meet = document.createElement("div");
+        meet.className = "day-big";
+        meet.style.color = "var(--accent-text)";
+        meet.textContent = `${pad(firstMeet.hour)}:00 ${firstMeet.text}`;
+        cell.appendChild(meet);
       }
 
       const badges = document.createElement("div");
@@ -978,6 +1372,14 @@
         w.textContent = "🏃";
         badges.appendChild(w);
       }
+
+      const meetN = hourlyTotal(data);
+      if (meetN > 0) {
+        const m = document.createElement("span");
+        m.className = "badge-meet";
+        m.textContent = `⏰${meetN}`;
+        badges.appendChild(m);
+      }
       cell.appendChild(badges);
 
       cell.addEventListener("click", () => selectDate(dk));
@@ -994,6 +1396,9 @@
       (hol ? `<span class="holiday-tag">${hol}</span>` : "");
 
     const data = loadDay(selectedDate);
+
+    // 시간단위 미팅 타임라인
+    renderHourly(data);
 
     // DZ buttons
     document.querySelectorAll(".dz-btn").forEach((btn) => {
@@ -1188,6 +1593,7 @@
 
   function selectDate(dateKey) {
     selectedDate = dateKey;
+    hourlyEdit = null;
     const dt = parseDateKey(dateKey);
     currentMonth = dt.getMonth();
     const carried = carryOverUpTo(selectedDate);
@@ -1213,6 +1619,11 @@
   document.getElementById("nextDayBtn").addEventListener("click", () => {
     const next = addDays(selectedDate, 1);
     if (next) selectDate(next);
+  });
+
+  document.getElementById("dawnToggle").addEventListener("click", () => {
+    showDawnHours = !showDawnHours;
+    renderHourly(loadDay(selectedDate));
   });
 
   document.querySelectorAll(".dz-btn").forEach((btn) => {
