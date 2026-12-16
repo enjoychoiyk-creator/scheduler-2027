@@ -1682,10 +1682,12 @@
     document.getElementById("pendingTotal").textContent = String(items.length);
     document.getElementById("pendingTabCount").textContent = String(items.length);
     document.getElementById("tabPending").classList.toggle("hot", items.length > 0);
+    const totalBox = document.querySelector(".pending-total");
+    if (totalBox) totalBox.classList.toggle("zero", items.length === 0);
 
     const sinceEl = document.getElementById("pendingSince");
     if (items.length === 0) {
-      sinceEl.textContent = "누적된 미처리 일이 없어요";
+      sinceEl.textContent = "";
     } else if (items[0].originDate === items[items.length - 1].originDate) {
       sinceEl.textContent = `최초 등록 ${formatShortDate(items[0].originDate)}`;
     } else {
