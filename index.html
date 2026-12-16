@@ -767,6 +767,515 @@
     border-radius: 4px;
     white-space: nowrap;
   }
+
+  /* ── 상단 보드 (미처리 누적 / 언젠가 해결할 업무) ───────────── */
+  .top-board {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .board-tabs {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 8px 0;
+    background: var(--surface);
+  }
+
+  .board-tab {
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 8px 7px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .board-tab.active {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+  }
+
+  .tab-count {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text-sub);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .board-tab.active .tab-count {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  .board-tab.hot .tab-count {
+    background: var(--red-soft);
+    color: var(--red);
+  }
+
+  .board-fold {
+    margin-left: auto;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border-radius: 9px;
+    font-size: 11px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .board-body {
+    padding: 9px 10px 11px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* 미처리 누적 */
+  .pending-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+  }
+
+  .pending-total {
+    font-size: 12.5px;
+    color: var(--text-sub);
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .pending-total strong {
+    font-size: 20px;
+    line-height: 1;
+    font-weight: 800;
+    color: var(--red);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pending-since {
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  .pending-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 174px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pending-list.expanded {
+    max-height: none;
+  }
+
+  .pending-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 9px;
+  }
+
+  .pending-do {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    border-radius: 50%;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .pending-do:active {
+    background: var(--green-soft);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .pending-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pending-text {
+    font-size: 13.5px;
+    word-break: break-word;
+  }
+
+  .pending-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin-top: 3px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .chip-origin {
+    background: var(--orange-soft);
+    color: var(--orange);
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 5px;
+  }
+
+  .chip-now {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--accent-text);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  /* 언젠가 해결할 업무 */
+  .long-add {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .long-total-hint {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin: -2px 0 7px;
+  }
+
+  .long-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .long-card {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 8px 10px 9px;
+  }
+
+  .long-card.st-done {
+    background: var(--surface);
+  }
+
+  .long-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .long-status {
+    border: none;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    flex: 0 0 auto;
+    line-height: 1.4;
+  }
+
+  .long-status.st-open {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+  .long-status.st-hold {
+    background: var(--orange-soft);
+    color: var(--orange);
+  }
+  .long-status.st-done {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+
+  .long-title {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    padding: 0;
+    cursor: pointer;
+    word-break: break-word;
+    line-height: 1.35;
+  }
+
+  .long-card.st-done .long-title {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+
+  .long-caret {
+    flex: 0 0 auto;
+    font-size: 10px;
+    color: var(--text-muted);
+    padding-top: 4px;
+  }
+
+  .long-meta {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 5px;
+  }
+
+  .long-detail {
+    margin-top: 9px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .long-note {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 7px 9px;
+    font-size: 13px;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 40px;
+    outline: none;
+    line-height: 1.4;
+  }
+
+  .long-note:focus {
+    border-color: var(--accent);
+  }
+
+  .status-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin: 7px 0 2px;
+  }
+
+  .status-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    border-radius: 9px;
+    padding: 6px 4px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .status-btn.st-open.on {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+  .status-btn.st-hold.on {
+    background: var(--orange-soft);
+    border-color: var(--orange);
+    color: var(--orange);
+  }
+  .status-btn.st-done.on {
+    background: var(--green-soft);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .log-form {
+    margin-top: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px;
+  }
+
+  .log-form-row {
+    display: flex;
+    gap: 5px;
+    align-items: stretch;
+  }
+
+  .log-date {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 6px;
+    font-size: 12px;
+    font-family: inherit;
+    flex: 0 0 auto;
+    max-width: 132px;
+    outline: none;
+  }
+
+  .log-text {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .log-text:focus,
+  .log-date:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+
+  .log-save {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 8px;
+    padding: 0 10px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+
+  .timeline {
+    margin-top: 9px;
+  }
+
+  .log-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 7px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .log-item:last-child {
+    border-bottom: none;
+    padding-bottom: 2px;
+  }
+
+  .log-dot {
+    flex: 0 0 auto;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--accent);
+    margin-top: 6px;
+  }
+
+  .log-item.auto .log-dot {
+    background: var(--text-muted);
+  }
+
+  .log-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .log-date-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-sub);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .log-content {
+    font-size: 13px;
+    word-break: break-word;
+    white-space: pre-wrap;
+  }
+
+  .log-item.auto .log-content {
+    color: var(--text-muted);
+    font-size: 12.5px;
+  }
+
+  .log-actions {
+    display: flex;
+    gap: 2px;
+    flex: 0 0 auto;
+  }
+
+  .tiny-btn {
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 11px;
+    padding: 2px 4px;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+
+  .tiny-btn.danger {
+    color: var(--red);
+    font-weight: 700;
+  }
+
+  .log-edit-row {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 3px;
+  }
+
+  .long-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .long-foot .mini-btn.danger-x {
+    color: var(--red);
+  }
+
+  .long-foot .mini-btn.danger-x.on {
+    background: var(--red-soft);
+    border-color: var(--red);
+    color: var(--red);
+    font-weight: 700;
+  }
 </style>
 </head>
 <body>
@@ -785,6 +1294,41 @@
 
   <div class="month-strip" id="monthStrip"></div>
   <div class="summary-bar" id="summaryBar"></div>
+
+  <!-- 상단 보드: ① 미처리 일정 누적  ② 언젠가 해결해야 할 업무 -->
+  <section class="top-board" id="topBoard" aria-label="미처리 누적과 장기 업무">
+    <div class="board-tabs" role="tablist">
+      <button class="board-tab active" id="tabPending" type="button" role="tab" aria-selected="true" aria-controls="pendingPane">
+        📝 미처리 누적 <span class="tab-count" id="pendingTabCount">0</span>
+      </button>
+      <button class="board-tab" id="tabLong" type="button" role="tab" aria-selected="false" aria-controls="longPane">
+        🌱 언젠가 할 일 <span class="tab-count" id="longTabCount">0</span>
+      </button>
+      <button class="board-fold" id="boardFold" type="button" aria-label="보드 접기" aria-expanded="true">▲</button>
+    </div>
+
+    <div class="board-body" id="boardBody">
+      <div class="board-pane" id="pendingPane" role="tabpanel">
+        <div class="pending-head">
+          <div class="pending-total">
+            <strong id="pendingTotal">0</strong>건 미처리
+            <span class="pending-since" id="pendingSince"></span>
+          </div>
+          <button class="mini-btn" id="pendingAllToggle" type="button">전체 보기</button>
+        </div>
+        <div class="pending-list" id="pendingList"></div>
+      </div>
+
+      <div class="board-pane" id="longPane" role="tabpanel" hidden>
+        <div class="long-add">
+          <input type="text" class="text-input" id="longTitleInput" placeholder="언젠가 해결할 업무 (예: 2027년 사업계획 정리)" />
+          <button class="add-btn" id="longAddBtn" type="button">추가</button>
+        </div>
+        <div class="long-total-hint" id="longTotalHint"></div>
+        <div class="long-list" id="longList"></div>
+      </div>
+    </div>
+  </section>
 
   <div class="main-grid">
     <div class="calendar-card">
@@ -1062,6 +1606,683 @@
   }
 
   // ────────────────────────────────────────────────────────────
+  //  ① 미처리 일정 누적 보드 (달력 위)
+  // ────────────────────────────────────────────────────────────
+  function allDayKeys() {
+    const keys = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(KEY_PREFIX + "2027-")) keys.push(k.slice(KEY_PREFIX.length));
+    }
+    keys.sort();
+    return keys;
+  }
+
+  // 날짜별로 흩어져 있는 미처리(todos)를 고유 항목(id) 기준으로 한 번씩만 모은다.
+  // (이월로 같은 항목이 여러 날에 남아 있어도 중복으로 세지 않는다)
+  function collectPending() {
+    const map = new Map();
+    allDayKeys().forEach((dk) => {
+      const data = loadDay(dk);
+      data.todos.forEach((t) => {
+        if (!t || !t.id) return;
+        const prev = map.get(t.id);
+        if (prev) {
+          prev.dateKey = dk;
+          if (!prev.originDate) prev.originDate = t.originDate || dk;
+          if (!prev.text && t.text) prev.text = t.text;
+        } else {
+          map.set(t.id, {
+            id: t.id,
+            text: t.text || "",
+            originDate: t.originDate || dk,
+            dateKey: dk
+          });
+        }
+      });
+    });
+    const arr = Array.from(map.values());
+    arr.sort((a, b) => {
+      const ao = a.originDate || "";
+      const bo = b.originDate || "";
+      if (ao !== bo) return ao < bo ? -1 : 1;
+      return a.dateKey < b.dateKey ? -1 : a.dateKey > b.dateKey ? 1 : 0;
+    });
+    return arr;
+  }
+
+  function completePending(item) {
+    allDayKeys().forEach((dk) => {
+      const data = loadDay(dk);
+      const target = data.todos.find((x) => x.id === item.id);
+      if (!target) return;
+      data.todos = data.todos.filter((x) => x.id !== item.id);
+      if (dk === item.dateKey) {
+        data.doneTodos.push({
+          id: target.id,
+          text: target.text,
+          originDate: target.originDate || dk
+        });
+      }
+      saveDay(dk, data);
+    });
+    refreshAll();
+  }
+
+  function renderPending() {
+    const items = collectPending();
+    document.getElementById("pendingTotal").textContent = String(items.length);
+    document.getElementById("pendingTabCount").textContent = String(items.length);
+    document.getElementById("tabPending").classList.toggle("hot", items.length > 0);
+
+    const sinceEl = document.getElementById("pendingSince");
+    if (items.length === 0) {
+      sinceEl.textContent = "누적된 미처리 일이 없어요";
+    } else if (items[0].originDate === items[items.length - 1].originDate) {
+      sinceEl.textContent = `최초 등록 ${formatShortDate(items[0].originDate)}`;
+    } else {
+      sinceEl.textContent =
+        `${formatShortDate(items[0].originDate)} ~ ` +
+        `${formatShortDate(items[items.length - 1].originDate)} 등록`;
+    }
+
+    const toggle = document.getElementById("pendingAllToggle");
+    const list = document.getElementById("pendingList");
+    list.classList.toggle("expanded", pendingExpanded);
+    toggle.style.display = items.length > 5 ? "" : "none";
+    toggle.textContent = pendingExpanded ? "접기" : `전체 ${items.length}건 보기`;
+
+    list.innerHTML = "";
+    if (items.length === 0) {
+      const hint = document.createElement("div");
+      hint.className = "empty-hint";
+      hint.textContent = "날짜별로 적어둔 처리해야 될 일 중 못 끝낸 것이 여기에 매일 쌓여 보여요.";
+      list.appendChild(hint);
+      return;
+    }
+
+    items.forEach((item) => {
+      const row = document.createElement("div");
+      row.className = "pending-row";
+
+      const doBtn = document.createElement("button");
+      doBtn.type = "button";
+      doBtn.className = "pending-do";
+      doBtn.setAttribute("aria-label", "처리 완료로 옮기기");
+      doBtn.textContent = "✓";
+      doBtn.addEventListener("click", () => completePending(item));
+      row.appendChild(doBtn);
+
+      const main = document.createElement("div");
+      main.className = "pending-main";
+
+      const txt = document.createElement("div");
+      txt.className = "pending-text";
+      txt.textContent = item.text;
+      main.appendChild(txt);
+
+      const meta = document.createElement("div");
+      meta.className = "pending-meta";
+      if (item.originDate && item.originDate !== item.dateKey) {
+        const o = document.createElement("span");
+        o.className = "chip-origin";
+        o.textContent = `${formatShortDate(item.originDate)} 등록`;
+        meta.appendChild(o);
+      }
+      const now = document.createElement("button");
+      now.type = "button";
+      now.className = "chip-now";
+      now.textContent = `${formatShortDate(item.dateKey)} 칸으로 ›`;
+      now.addEventListener("click", () => jumpToDate(item.dateKey));
+      meta.appendChild(now);
+      main.appendChild(meta);
+
+      row.appendChild(main);
+      list.appendChild(row);
+    });
+  }
+
+  function jumpToDate(dateKey) {
+    selectDate(dateKey);
+    if (window.matchMedia("(max-width: 859px)").matches) {
+      const panel = document.getElementById("detailPanel");
+      if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  // ────────────────────────────────────────────────────────────
+  //  ② 언젠가 해결해야 할 업무 (계속 챙기는 업무 + 처리 이력)
+  //    localStorage: sched_2027_longterm_v1  (날짜별 기록과 분리)
+  // ────────────────────────────────────────────────────────────
+  const LONG_KEY = "sched_2027_longterm_v1";
+  const LONG_STATUS = [
+    { key: "open", label: "진행중" },
+    { key: "hold", label: "보류" },
+    { key: "done", label: "완료" }
+  ];
+
+  let boardTab = "pending";
+  let boardOpen = true;
+  let pendingExpanded = false;
+  let longOpenId = null;
+  let editLog = null;     // { itemId, logId }
+  let confirmLog = null;  // { itemId, logId }
+  let confirmItem = null; // itemId
+
+  function statusLabel(key) {
+    const found = LONG_STATUS.find((s) => s.key === key);
+    return found ? found.label : "진행중";
+  }
+
+  function nowDateKey() {
+    const d = new Date();
+    return makeDateKey(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+
+  // 기록 날짜 기본값: 올해가 2027년이면 오늘, 아니면 지금 보고 있는 날짜
+  function defaultLogDate() {
+    const t = nowDateKey();
+    return t.startsWith(String(YEAR) + "-") ? t : selectedDate;
+  }
+
+  function normalizeLongItem(it) {
+    const status = it.status === "hold" || it.status === "done" ? it.status : "open";
+    const logs = Array.isArray(it.logs)
+      ? it.logs
+          .filter((l) => l && typeof l.text === "string" && l.text.trim())
+          .map((l) => ({
+            id: l.id || uid(),
+            date: typeof l.date === "string" ? l.date : "",
+            at: typeof l.at === "string" ? l.at : "",
+            text: l.text,
+            auto: Boolean(l.auto)
+          }))
+      : [];
+    return {
+      id: it.id || uid(),
+      title: String(it.title || "").trim() || "(제목 없음)",
+      note: typeof it.note === "string" ? it.note : "",
+      status,
+      createdAt: typeof it.createdAt === "string" ? it.createdAt : "",
+      logs
+    };
+  }
+
+  function loadLong() {
+    try {
+      const raw = localStorage.getItem(LONG_KEY);
+      if (!raw) return { items: [] };
+      const parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.items)) return { items: [] };
+      return { items: parsed.items.map(normalizeLongItem) };
+    } catch (e) {
+      return { items: [] };
+    }
+  }
+
+  function saveLong(store) {
+    try {
+      localStorage.setItem(LONG_KEY, JSON.stringify({ items: store.items, v: 1 }));
+    } catch (e) {}
+  }
+
+  function lastLogDate(item) {
+    let best = "";
+    item.logs.forEach((l) => {
+      if (l.date && l.date > best) best = l.date;
+    });
+    return best;
+  }
+
+  function sortedLongItems(store) {
+    const rank = { open: 0, hold: 1, done: 2 };
+    return store.items.slice().sort((a, b) => {
+      const ra = rank[a.status] === undefined ? 3 : rank[a.status];
+      const rb = rank[b.status] === undefined ? 3 : rank[b.status];
+      if (ra !== rb) return ra - rb;
+      const la = lastLogDate(a);
+      const lb = lastLogDate(b);
+      if (la !== lb) return la < lb ? 1 : -1;
+      return (a.createdAt || "").localeCompare(b.createdAt || "");
+    });
+  }
+
+  function formatLogDate(key) {
+    if (!key || !/^\d{4}-\d{2}-\d{2}$/.test(key)) return "날짜 없음";
+    const dt = parseDateKey(key);
+    return `${dt.getMonth() + 1}/${dt.getDate()} (${WEEKDAYS[dt.getDay()]})`;
+  }
+
+  function tinyBtn(label, handler, extraClass) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tiny-btn" + (extraClass ? " " + extraClass : "");
+    b.textContent = label;
+    b.addEventListener("click", handler);
+    return b;
+  }
+
+  function setLongStatus(store, item, next) {
+    if (item.status === next) return;
+    const prev = item.status;
+    item.status = next;
+    item.logs.unshift({
+      id: uid(),
+      date: defaultLogDate(),
+      at: new Date().toISOString(),
+      text: `상태 ${statusLabel(prev)} → ${statusLabel(next)}`,
+      auto: true
+    });
+  }
+
+  function cycleLongStatus(itemId) {
+    const store = loadLong();
+    const item = store.items.find((x) => x.id === itemId);
+    if (!item) return;
+    const order = ["open", "hold", "done"];
+    const idx = order.indexOf(item.status);
+    setLongStatus(store, item, order[(idx + 1) % order.length]);
+    saveLong(store);
+    renderBoard();
+  }
+
+  function addLongTask() {
+    const input = document.getElementById("longTitleInput");
+    const title = input.value.trim();
+    if (!title) {
+      input.focus();
+      return;
+    }
+    const store = loadLong();
+    const item = normalizeLongItem({
+      id: uid(),
+      title,
+      note: "",
+      status: "open",
+      createdAt: defaultLogDate(),
+      logs: []
+    });
+    store.items.unshift(item);
+    saveLong(store);
+    input.value = "";
+    longOpenId = item.id;
+    editLog = null;
+    confirmLog = null;
+    confirmItem = null;
+    renderBoard();
+    const first = document.querySelector("#longList .long-card");
+    if (first) first.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function deleteLongTask(itemId) {
+    const store = loadLong();
+    store.items = store.items.filter((x) => x.id !== itemId);
+    saveLong(store);
+    if (longOpenId === itemId) longOpenId = null;
+    confirmItem = null;
+    editLog = null;
+    confirmLog = null;
+    renderBoard();
+  }
+
+  function addLog(itemId, date, text) {
+    const t = (text || "").trim();
+    if (!t) return;
+    const store = loadLong();
+    const item = store.items.find((x) => x.id === itemId);
+    if (!item) return;
+    item.logs.unshift({
+      id: uid(),
+      date: /^\d{4}-\d{2}-\d{2}$/.test(date || "") ? date : defaultLogDate(),
+      at: new Date().toISOString(),
+      text: t
+    });
+    saveLong(store);
+    editLog = null;
+    confirmLog = null;
+    renderBoard();
+  }
+
+  function updateLog(itemId, logId, date, text) {
+    const t = (text || "").trim();
+    const store = loadLong();
+    const item = store.items.find((x) => x.id === itemId);
+    if (!item) return;
+    const log = item.logs.find((l) => l.id === logId);
+    if (!log) return;
+    if (!t) {
+      // 내용을 모두 지우면 그 기록은 삭제
+      item.logs = item.logs.filter((l) => l.id !== logId);
+    } else {
+      log.text = t;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(date || "")) log.date = date;
+    }
+    saveLong(store);
+    editLog = null;
+    renderBoard();
+  }
+
+  function deleteLog(itemId, logId) {
+    const store = loadLong();
+    const item = store.items.find((x) => x.id === itemId);
+    if (!item) return;
+    item.logs = item.logs.filter((l) => l.id !== logId);
+    saveLong(store);
+    confirmLog = null;
+    editLog = null;
+    renderBoard();
+  }
+
+  function buildLogRow(item, log) {
+    const row = document.createElement("div");
+    row.className = "log-item" + (log.auto ? " auto" : "");
+
+    const dot = document.createElement("span");
+    dot.className = "log-dot";
+    row.appendChild(dot);
+
+    const body = document.createElement("div");
+    body.className = "log-body";
+
+    if (editLog && editLog.itemId === item.id && editLog.logId === log.id) {
+      const wrap = document.createElement("div");
+      wrap.className = "log-edit-row";
+
+      const dateInput = document.createElement("input");
+      dateInput.type = "date";
+      dateInput.className = "log-date";
+      dateInput.min = `${YEAR}-01-01`;
+      dateInput.max = `${YEAR}-12-31`;
+      dateInput.value = log.date || defaultLogDate();
+      wrap.appendChild(dateInput);
+
+      const textInput = document.createElement("input");
+      textInput.type = "text";
+      textInput.className = "log-text";
+      textInput.value = log.text;
+      wrap.appendChild(textInput);
+
+      const save = document.createElement("button");
+      save.type = "button";
+      save.className = "log-save";
+      save.textContent = "저장";
+      save.addEventListener("click", () => updateLog(item.id, log.id, dateInput.value, textInput.value));
+      wrap.appendChild(save);
+
+      const cancel = tinyBtn("취소", () => {
+        editLog = null;
+        renderLong();
+      });
+      wrap.appendChild(cancel);
+
+      textInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          updateLog(item.id, log.id, dateInput.value, textInput.value);
+        }
+      });
+
+      body.appendChild(wrap);
+      row.appendChild(body);
+      setTimeout(() => {
+        try {
+          textInput.focus();
+        } catch (err) {}
+      }, 0);
+      return row;
+    }
+
+    const dl = document.createElement("div");
+    dl.className = "log-date-label";
+    dl.textContent = formatLogDate(log.date);
+    body.appendChild(dl);
+
+    const ct = document.createElement("div");
+    ct.className = "log-content";
+    ct.textContent = log.text;
+    body.appendChild(ct);
+
+    row.appendChild(body);
+
+    const acts = document.createElement("div");
+    acts.className = "log-actions";
+    acts.appendChild(
+      tinyBtn("수정", () => {
+        editLog = { itemId: item.id, logId: log.id };
+        confirmLog = null;
+        renderLong();
+      })
+    );
+    if (confirmLog && confirmLog.itemId === item.id && confirmLog.logId === log.id) {
+      acts.appendChild(tinyBtn("삭제할까요?", () => deleteLog(item.id, log.id), "danger"));
+      acts.appendChild(
+        tinyBtn("취소", () => {
+          confirmLog = null;
+          renderLong();
+        })
+      );
+    } else {
+      acts.appendChild(
+        tinyBtn("삭제", () => {
+          confirmLog = { itemId: item.id, logId: log.id };
+          renderLong();
+        })
+      );
+    }
+    row.appendChild(acts);
+    return row;
+  }
+
+  function buildLongDetail(item) {
+    const wrap = document.createElement("div");
+    wrap.className = "long-detail";
+
+    const note = document.createElement("textarea");
+    note.className = "long-note";
+    note.rows = 2;
+    note.placeholder = "메모 (왜 미뤄두는지, 필요한 조건, 다음에 할 일 등)";
+    note.value = item.note || "";
+    note.addEventListener("change", () => {
+      const store = loadLong();
+      const x = store.items.find((v) => v.id === item.id);
+      if (!x) return;
+      x.note = note.value.trim();
+      saveLong(store);
+    });
+    wrap.appendChild(note);
+
+    const group = document.createElement("div");
+    group.className = "status-group";
+    LONG_STATUS.forEach((st) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "status-btn st-" + st.key + (item.status === st.key ? " on" : "");
+      b.textContent = st.label;
+      b.addEventListener("click", () => {
+        const store = loadLong();
+        const x = store.items.find((v) => v.id === item.id);
+        if (!x) return;
+        x.note = (note.value || "").trim();
+        setLongStatus(store, x, st.key);
+        saveLong(store);
+        renderBoard();
+      });
+      group.appendChild(b);
+    });
+    wrap.appendChild(group);
+
+    const form = document.createElement("div");
+    form.className = "log-form";
+    const formRow = document.createElement("div");
+    formRow.className = "log-form-row";
+
+    const dateInput = document.createElement("input");
+    dateInput.type = "date";
+    dateInput.className = "log-date";
+    dateInput.min = `${YEAR}-01-01`;
+    dateInput.max = `${YEAR}-12-31`;
+    dateInput.value = defaultLogDate();
+    formRow.appendChild(dateInput);
+
+    const textInput = document.createElement("input");
+    textInput.type = "text";
+    textInput.className = "log-text";
+    textInput.placeholder = "어떻게 처리했는지 (예: 업체에 견적 요청함)";
+    formRow.appendChild(textInput);
+
+    const saveBtn = document.createElement("button");
+    saveBtn.type = "button";
+    saveBtn.className = "log-save";
+    saveBtn.textContent = "기록";
+    saveBtn.addEventListener("click", () => addLog(item.id, dateInput.value, textInput.value));
+    formRow.appendChild(saveBtn);
+
+    textInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addLog(item.id, dateInput.value, textInput.value);
+      }
+    });
+
+    form.appendChild(formRow);
+    wrap.appendChild(form);
+
+    const timeline = document.createElement("div");
+    timeline.className = "timeline";
+    if (item.logs.length === 0) {
+      const hint = document.createElement("div");
+      hint.className = "empty-hint";
+      hint.textContent = "아직 처리 기록이 없어요. 처리할 때마다 날짜와 내용을 남겨보세요.";
+      timeline.appendChild(hint);
+    } else {
+      item.logs
+        .slice()
+        .sort((a, b) => {
+          const ad = a.date || "";
+          const bd = b.date || "";
+          if (ad !== bd) return ad < bd ? 1 : -1;
+          return (b.at || "").localeCompare(a.at || "");
+        })
+        .forEach((log) => timeline.appendChild(buildLogRow(item, log)));
+    }
+    wrap.appendChild(timeline);
+
+    const foot = document.createElement("div");
+    foot.className = "long-foot";
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "mini-btn danger-x" + (confirmItem === item.id ? " on" : "");
+    del.textContent = confirmItem === item.id ? "정말 삭제할까요?" : "업무 삭제";
+    del.addEventListener("click", () => {
+      if (confirmItem === item.id) {
+        deleteLongTask(item.id);
+      } else {
+        confirmItem = item.id;
+        renderLong();
+      }
+    });
+    foot.appendChild(del);
+    wrap.appendChild(foot);
+
+    return wrap;
+  }
+
+  function buildLongCard(item) {
+    const card = document.createElement("div");
+    card.className = "long-card st-" + item.status;
+
+    const row = document.createElement("div");
+    row.className = "long-row";
+
+    const stBtn = document.createElement("button");
+    stBtn.type = "button";
+    stBtn.className = "long-status st-" + item.status;
+    stBtn.textContent = statusLabel(item.status);
+    stBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      cycleLongStatus(item.id);
+    });
+    row.appendChild(stBtn);
+
+    const titleBtn = document.createElement("button");
+    titleBtn.type = "button";
+    titleBtn.className = "long-title";
+    titleBtn.textContent = item.title;
+    titleBtn.addEventListener("click", () => {
+      longOpenId = longOpenId === item.id ? null : item.id;
+      editLog = null;
+      confirmLog = null;
+      confirmItem = null;
+      renderLong();
+    });
+    row.appendChild(titleBtn);
+
+    const caret = document.createElement("span");
+    caret.className = "long-caret";
+    caret.textContent = longOpenId === item.id ? "▲" : "▼";
+    row.appendChild(caret);
+
+    card.appendChild(row);
+
+    const meta = document.createElement("div");
+    meta.className = "long-meta";
+    const last = lastLogDate(item);
+    const parts = [`처리 기록 ${item.logs.length}건`];
+    parts.push(last ? `최근 ${formatShortDate(last)}` : "아직 기록 없음");
+    if (item.createdAt) parts.push(`등록 ${formatShortDate(item.createdAt)}`);
+    meta.textContent = parts.join(" · ");
+    card.appendChild(meta);
+
+    if (longOpenId === item.id) card.appendChild(buildLongDetail(item));
+
+    return card;
+  }
+
+  function renderLong() {
+    const store = loadLong();
+    const active = store.items.filter((i) => i.status !== "done").length;
+    const total = store.items.length;
+
+    document.getElementById("longTabCount").textContent = String(active);
+    document.getElementById("longTotalHint").textContent = total
+      ? `전체 ${total}건 · 완료 ${total - active}건 · 상태 칩을 누르면 진행중→보류→완료로 바뀌어요`
+      : "";
+
+    const list = document.getElementById("longList");
+    list.innerHTML = "";
+    if (total === 0) {
+      const hint = document.createElement("div");
+      hint.className = "empty-hint";
+      hint.textContent = "한 번에 끝나지 않고 계속 챙겨야 할 일을 적어두세요. 처리할 때마다 날짜와 내용을 기록으로 쌓을 수 있어요.";
+      list.appendChild(hint);
+      return;
+    }
+
+    sortedLongItems(store).forEach((item) => list.appendChild(buildLongCard(item)));
+  }
+
+  function renderBoard() {
+    const body = document.getElementById("boardBody");
+    const fold = document.getElementById("boardFold");
+    body.hidden = !boardOpen;
+    fold.textContent = boardOpen ? "▲" : "▼";
+    fold.setAttribute("aria-expanded", boardOpen ? "true" : "false");
+    fold.setAttribute("aria-label", boardOpen ? "보드 접기" : "보드 펼치기");
+
+    const tabPending = document.getElementById("tabPending");
+    const tabLong = document.getElementById("tabLong");
+    tabPending.classList.toggle("active", boardTab === "pending");
+    tabLong.classList.toggle("active", boardTab === "long");
+    tabPending.setAttribute("aria-selected", boardTab === "pending" ? "true" : "false");
+    tabLong.setAttribute("aria-selected", boardTab === "long" ? "true" : "false");
+    document.getElementById("pendingPane").hidden = boardTab !== "pending";
+    document.getElementById("longPane").hidden = boardTab !== "long";
+
+    renderPending();
+    renderLong();
+  }
+
+  // ────────────────────────────────────────────────────────────
   //  시간단위 미팅 (타임라인)
   // ────────────────────────────────────────────────────────────
   const DAWN_HOURS = [0, 1, 2, 3, 4, 5];
@@ -1303,12 +2524,14 @@
     }
 
     const bar = document.getElementById("summaryBar");
+    const longActive = loadLong().items.filter((i) => i.status !== "done").length;
     bar.innerHTML = `
       <div class="summary-pill">🪂 DZ 운영(토·일·공휴일) <strong>${dzOn}일</strong></div>
       <div class="summary-pill">🏃 운동 <strong>${workoutDays}일</strong></div>
       <div class="summary-pill">📅 미팅 <strong>${meetCount}건</strong></div>
-      <div class="summary-pill">📝 남은 일 <strong>${openTodos}건</strong></div>
-      <div class="summary-pill">✅ 완료 <strong>${doneTodos}건</strong></div>
+      <div class="summary-pill">📝 이번 달 남은 일 <strong>${openTodos}건</strong></div>
+      <div class="summary-pill">✅ 이번 달 완료 <strong>${doneTodos}건</strong></div>
+      <div class="summary-pill">🌱 장기 <strong>${longActive}건</strong></div>
     `;
   }
 
@@ -1618,6 +2841,7 @@
   function refreshAll(carriedCount = 0) {
     renderMonthStrip();
     renderSummary();
+    renderBoard();
     renderCalendar();
     renderDetail(carriedCount);
   }
@@ -1702,6 +2926,31 @@
   document.getElementById("addTodoBtn").addEventListener("click", () => addItem("todoInput", "todos"));
   document.getElementById("todoInput").addEventListener("keydown", (e) => {
     if (e.key === "Enter") addItem("todoInput", "todos");
+  });
+
+  // 상단 보드 탭 / 접기 / 장기 업무 추가
+  document.getElementById("tabPending").addEventListener("click", () => {
+    boardTab = "pending";
+    renderBoard();
+  });
+  document.getElementById("tabLong").addEventListener("click", () => {
+    boardTab = "long";
+    renderBoard();
+  });
+  document.getElementById("boardFold").addEventListener("click", () => {
+    boardOpen = !boardOpen;
+    renderBoard();
+  });
+  document.getElementById("pendingAllToggle").addEventListener("click", () => {
+    pendingExpanded = !pendingExpanded;
+    renderPending();
+  });
+  document.getElementById("longAddBtn").addEventListener("click", addLongTask);
+  document.getElementById("longTitleInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      addLongTask();
+    }
   });
 
   // Initial render (carry-over check without writing on load unless needed)
